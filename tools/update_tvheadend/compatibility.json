@@ -1,4 +1,16 @@
 {
   "schema": 1,
-  "approvals": []
+  "approvals": [
+    {
+      "target": "Amlogic-ng.arm",
+      "version": "21.2.13",
+      "sha256": "147d64e4d0c99ccf5f6cbb5bc5fa0baa4eb6b2c8469ef48dcaeddc82a8f39654",
+      "validated_builds": [
+        {
+          "version_id": "21.2.5",
+          "build": "21.2.5-Omega_devel_20250919152246"
+        }
+      ]
+    }
+  ]
 }
