@@ -291,7 +291,9 @@ def plan(major, approvals_args):
                 if item not in approved:
                     approved.append(item)
         row['validated_builds']=builds(approved)
-        require(bool(approved), 'No physical build approval: '+target+' '+row['version']+' SHA256='+row['sha256'])
+        # Kodi major y target determinan la compatibilidad.
+        # validated_builds se conserva como metadata historica,
+        # pero no autoriza ni bloquea instalaciones.
         if key in approvals:
             approvals[key]=builds(approved)
     if not selected:

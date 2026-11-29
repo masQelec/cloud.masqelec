@@ -86,12 +86,18 @@ class GitLab(unittest.TestCase):
         self.assertEqual(tool.git('rev-parse','HEAD'),self.initial)
         self.assertEqual(tool.remote_head('21'),self.initial)
 
-    def test_approval_required(self):
-        make_zip(NG,'21.2.9')
-        with self.assertRaisesRegex(tool.ReleaseError,'No physical build approval'):
-            self.run_tool()
-        self.assertFalse(tool.MANIFEST.exists())
-        self.assertEqual(tool.remote_head('21'),self.initial)
+    def test_release_without_build_approval(self):
+        make_zip(NG, '21.2.9')
+
+        self.assertEqual(self.run_tool(), 0)
+        self.assertEqual(
+            self.current()[NG]['validated_builds'],
+            [],
+        )
+        self.assertEqual(
+            tool.git('rev-parse', 'HEAD'),
+            tool.remote_head('21'),
+        )
 
     def test_latest_numeric_and_two_architectures(self):
         make_zip(NG,'21.2.9')
@@ -102,15 +108,22 @@ class GitLab(unittest.TestCase):
         self.assertEqual(self.current()[NE]['version'],'21.2.8')
         self.assertIn(str(tool.package_path(NG,'21.2.9')),tool.status())
 
-    def test_new_version_does_not_inherit_approval(self):
-        make_zip(NG,'21.2.9')
+    def test_new_version_without_build_approval(self):
+        make_zip(NG, '21.2.9')
+
         self.run_tool(*self.approve())
-        make_zip(NG,'21.2.10')
-        with self.assertRaisesRegex(tool.ReleaseError,'No physical build approval'):
-            self.run_tool()
-        self.run_tool(*self.approve(NG,'21.2.10'))
-        self.assertEqual(self.current()[NG]['version'],'21.2.10')
-        self.assertTrue(tool.package_path(NG,'21.2.9').exists())
+
+        make_zip(NG, '21.2.10')
+
+        self.assertEqual(self.run_tool(), 0)
+        self.assertEqual(
+            self.current()[NG]['version'],
+            '21.2.10',
+        )
+        self.assertEqual(
+            self.current()[NG]['validated_builds'],
+            [],
+        )
 
     def test_wrong_architecture(self):
         make_zip(NG,'21.2.9',elf_target=NE)
