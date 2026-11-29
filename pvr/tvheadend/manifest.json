@@ -4,6 +4,14 @@
   "kodi_major": 21,
   "packages": [
     {
+      "target": "Amlogic-ne.aarch64",
+      "version": "21.2.13",
+      "path": "pvr/tvheadend/Amlogic-ne.aarch64/service.tvheadend43-21.2.13.zip",
+      "size": 34653331,
+      "sha256": "e384aaebaf403ee373b4a7dc85dc8b258f6d9b9735bc5dbd1511e9c8568983b4",
+      "validated_builds": []
+    },
+    {
       "target": "Amlogic-ng.arm",
       "version": "21.2.13",
       "path": "pvr/tvheadend/Amlogic-ng.arm/service.tvheadend43-21.2.13.zip",
