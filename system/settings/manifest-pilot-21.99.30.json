@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "addon_id": "service.coreelec.settings",
+  "kodi_major": 21,
+  "packages": [
+    {
+      "target": "Amlogic-ng.arm",
+      "version": "21.99.30",
+      "path": "system/settings/Amlogic-ng.arm/service.coreelec.settings-21.99.30.zip",
+      "size": 804490,
+      "sha256": "14ab54ad7195a21967738df10b60e997dc7e9deab247ee6d7edb994f07e3b374"
+    },
+    {
+      "target": "Amlogic-ne.aarch64",
+      "version": "21.99.30",
+      "path": "system/settings/Amlogic-ne.aarch64/service.coreelec.settings-21.99.30.zip",
+      "size": 822253,
+      "sha256": "21e225fdf95b0cac2ab6657affed1dc0fb6a4005e8a181cf6e1c35e3abbd9136"
+    }
+  ]
+}
