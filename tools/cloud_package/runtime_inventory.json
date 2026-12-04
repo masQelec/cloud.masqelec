@@ -18,6 +18,7 @@
   "lib/firmware_consent.py",
   "lib/firmware_coordinator.py",
   "lib/firmware_cycle.py",
+  "lib/firmware_dbus_helper.py",
   "lib/firmware_environment.py",
   "lib/firmware_finalize.py",
   "lib/firmware_github.py",
