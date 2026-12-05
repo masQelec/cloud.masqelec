@@ -13,6 +13,7 @@ import re
 import signal
 import subprocess
 import tempfile
+import time
 import urllib.request
 
 from urllib.parse import quote
@@ -39,6 +40,8 @@ API_ROOT = "repos/" + REPO
 EMPTY_PAIR = (None, None)
 
 MAX_JOURNAL_BYTES = 128 * 1024
+
+DRAFT_CONFIRMATION_DELAYS = (0, 1, 2, 4, 8)
 
 COMMIT_MUTATION = """
 mutation($input: CreateCommitOnBranchInput!) {
@@ -729,6 +732,40 @@ class GitHubBackend:
 
         return True
 
+    def confirm_created_draft(
+        self, publication, created, head
+    ):
+
+        require(
+            type(created) is dict
+            and type(created.get("id")) is int
+            and created["id"] > 0,
+            "DRAFT_CREATION_UNCONFIRMED",
+        )
+
+        for delay in DRAFT_CONFIRMATION_DELAYS:
+
+            if delay:
+                time.sleep(delay)
+
+            item = self.find_release(publication)
+
+            if item is None:
+                continue
+
+            require(
+                item["draft"] is True
+                and item["id"] == created["id"]
+                and item["target_commitish"] == head,
+                "DRAFT_CREATION_UNCONFIRMED",
+            )
+
+            return item
+
+        raise publish.PublishError(
+            "DRAFT_CREATION_UNCONFIRMED"
+        )
+
     def put_package(self, publication, source):
 
         source = release.safe_file(
@@ -765,16 +802,8 @@ class GitHubBackend:
                 method="POST",
             )
 
-            item = self.find_release(publication)
-
-            require(
-                item is not None
-                and item["draft"] is True
-                and type(created) is dict
-                and type(created.get("id")) is int
-                and item["id"] == created["id"]
-                and item["target_commitish"] == head,
-                "DRAFT_CREATION_UNCONFIRMED",
+            item = self.confirm_created_draft(
+                publication, created, head
             )
 
         if item["draft"] is False:
@@ -853,7 +882,15 @@ class GitHubBackend:
 
         published = api(
             API_ROOT + "/releases/" + str(latest["id"]),
-            {"draft": False, "make_latest": "false"},
+            {
+                "tag_name": tag,
+                "target_commitish": latest["target_commitish"],
+                "name": tag,
+                "body": latest["body"],
+                "draft": False,
+                "prerelease": False,
+                "make_latest": "false",
+            },
             method="PATCH",
         )
         require(

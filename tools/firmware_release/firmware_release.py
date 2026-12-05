@@ -55,6 +55,7 @@ sys.path.insert(0, str(ADDON_ROOT))
 from lib import firmware_manifest as manifest
 from lib import firmware_package as package
 from lib import firmware_policy as policy
+from lib import firmware_version as firmware_version
 from lib import firmware_signature as signature
 from lib import firmware_trust as trust
 
@@ -659,11 +660,12 @@ def prepare_release(
     build_id,
     sequence,
     minimum_addon_version,
-    source_versions,
+    source_versions=None,
     enabled,
     private_key,
     output,
     previous=None,
+    same_generation=False,
 ):
 
     require(
@@ -672,9 +674,38 @@ def prepare_release(
     )
 
     require(
-        type(source_versions) is list,
-        "INVALID_SOURCE_VERSIONS",
+        type(same_generation) is bool,
+        "INVALID_SOURCE_POLICY",
     )
+
+    if same_generation:
+
+        require(
+            source_versions is None,
+            "CONFLICTING_SOURCE_POLICIES",
+        )
+
+        require(
+            firmware_version.addon_version_allowed(
+                minimum_addon_version,
+                "2.3.20",
+            ),
+            "SCHEMA2_DIRECTOR_MINIMUM_REQUIRED",
+        )
+
+        manifest_schema = (
+            policy.MANIFEST_SCHEMA_GENERATION
+        )
+
+    else:
+
+        require(
+            type(source_versions) is list
+            and bool(source_versions),
+            "INVALID_SOURCE_VERSIONS",
+        )
+
+        manifest_schema = policy.MANIFEST_SCHEMA
 
     public_key = public_key_from_private(
         private_key
@@ -700,7 +731,7 @@ def prepare_release(
     )
 
     data = {
-        "schema": policy.MANIFEST_SCHEMA,
+        "schema": manifest_schema,
         "distribution": manifest.DISTRIBUTION,
         "kodi_generation": int(route.generation),
         "target": route.target,
@@ -712,9 +743,11 @@ def prepare_release(
         "build": build,
         "build_id": build_id,
         "minimum_addon_version": minimum_addon_version,
-        "source_versions": source_versions,
         "package": details,
     }
+
+    if not same_generation:
+        data["source_versions"] = source_versions
 
     publication = manifest.parse_manifest(
         canonical_json(data),
@@ -847,6 +880,20 @@ def print_result(publication):
     print("TARGET=" + publication.target)
 
     print(
+        "MANIFEST_SCHEMA="
+        + str(publication.schema)
+    )
+
+    print(
+        "SOURCE_POLICY="
+        + (
+            "SAME_GENERATION"
+            if publication.schema == policy.MANIFEST_SCHEMA_GENERATION
+            else "EXPLICIT_LIST"
+        )
+    )
+
+    print(
         "RELEASE_SEQUENCE="
         + str(publication.release_sequence)
     )
@@ -946,11 +993,23 @@ def main(argv=None):
         required=True,
     )
 
-    prepare.add_argument(
+    source_policy = (
+        prepare.add_mutually_exclusive_group(
+            required=True
+        )
+    )
+
+    source_policy.add_argument(
         "--source-version",
         dest="source_versions",
         action="append",
-        required=True,
+        help="Compatibilidad mediante lista schema 1",
+    )
+
+    source_policy.add_argument(
+        "--same-generation",
+        action="store_true",
+        help="Cualquier version anterior de la misma generacion (schema 2)",
     )
 
     prepare.add_argument(

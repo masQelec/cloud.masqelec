@@ -493,6 +493,202 @@ class GitHubBackendTests(unittest.TestCase):
 
                     run.assert_not_called()
 
+    def test_draft_confirmation_delayed_visibility(self):
+
+        draft = dict(self.item, draft=True)
+
+        with patch.object(
+            self.backend,
+            "find_release",
+            side_effect=[None, None, draft],
+        ) as find, patch.object(
+            adapter.time, "sleep"
+        ) as sleep:
+
+            result = self.backend.confirm_created_draft(
+                self.publication, draft, self.head
+            )
+
+        self.assertEqual(result, draft)
+        self.assertEqual(find.call_count, 3)
+
+        self.assertEqual(
+            [item.args[0] for item in sleep.call_args_list],
+            [1, 2],
+        )
+
+    def test_draft_confirmation_exhausted(self):
+
+        draft = dict(self.item, draft=True)
+
+        with patch.object(
+            self.backend, "find_release", return_value=None
+        ) as find, patch.object(
+            adapter.time, "sleep"
+        ) as sleep:
+
+            with self.assertRaisesRegex(
+                publish.PublishError,
+                "^DRAFT_CREATION_UNCONFIRMED$",
+            ):
+                self.backend.confirm_created_draft(
+                    self.publication, draft, self.head
+                )
+
+        self.assertEqual(find.call_count, 5)
+
+        self.assertEqual(
+            [item.args[0] for item in sleep.call_args_list],
+            [1, 2, 4, 8],
+        )
+
+    def test_draft_confirmation_wrong_id_no_retry(self):
+
+        draft = dict(self.item, draft=True)
+        changed = dict(draft, id=999)
+
+        with patch.object(
+            self.backend,
+            "find_release",
+            return_value=changed,
+        ) as find, patch.object(
+            adapter.time, "sleep"
+        ) as sleep:
+
+            with self.assertRaisesRegex(
+                publish.PublishError,
+                "^DRAFT_CREATION_UNCONFIRMED$",
+            ):
+                self.backend.confirm_created_draft(
+                    self.publication, draft, self.head
+                )
+
+        find.assert_called_once()
+        sleep.assert_not_called()
+
+    def test_draft_confirmation_wrong_head_no_retry(self):
+
+        draft = dict(self.item, draft=True)
+        changed = dict(draft, target_commitish="b" * 40)
+
+        with patch.object(
+            self.backend,
+            "find_release",
+            return_value=changed,
+        ) as find, patch.object(
+            adapter.time, "sleep"
+        ) as sleep:
+
+            with self.assertRaisesRegex(
+                publish.PublishError,
+                "^DRAFT_CREATION_UNCONFIRMED$",
+            ):
+                self.backend.confirm_created_draft(
+                    self.publication, draft, self.head
+                )
+
+        find.assert_called_once()
+        sleep.assert_not_called()
+
+    def test_draft_confirmation_foreign_release_no_retry(self):
+
+        draft = dict(self.item, draft=True)
+
+        with patch.object(
+            self.backend,
+            "find_release",
+            side_effect=publish.PublishError("FOREIGN_RELEASE"),
+        ) as find, patch.object(
+            adapter.time, "sleep"
+        ) as sleep:
+
+            with self.assertRaisesRegex(
+                publish.PublishError,
+                "^FOREIGN_RELEASE$",
+            ):
+                self.backend.confirm_created_draft(
+                    self.publication, draft, self.head
+                )
+
+        find.assert_called_once()
+        sleep.assert_not_called()
+
+    def test_draft_confirmation_invalid_created_id(self):
+
+        for value in (None, {}, {"id": 0}, {"id": True}):
+
+            with self.subTest(value=value), patch.object(
+                self.backend, "find_release"
+            ) as find:
+
+                with self.assertRaisesRegex(
+                    publish.PublishError,
+                    "^DRAFT_CREATION_UNCONFIRMED$",
+                ):
+                    self.backend.confirm_created_draft(
+                        self.publication, value, self.head
+                    )
+
+                find.assert_not_called()
+
+    def test_new_release_delayed_visibility_single_post(self):
+
+        draft = dict(self.item, draft=True)
+
+        with patch.object(
+            self.backend, "find_release",
+            side_effect=[
+                None, None, None, draft,
+                draft, draft, self.item,
+            ],
+        ), patch.object(
+            self.backend, "head", return_value=self.head
+        ), patch.object(
+            self.backend, "tag_commit", return_value=None
+        ), patch.object(
+            self.backend, "inventory",
+            side_effect=[
+                None, self.asset, self.asset, self.asset,
+            ],
+        ), patch.object(
+            self.backend, "verify_draft"
+        ), patch.object(
+            self.backend, "verify_package", return_value=True
+        ), patch.object(
+            adapter, "upload_asset", return_value=200
+        ) as upload, patch.object(
+            adapter, "api", side_effect=[draft, self.item]
+        ) as api, patch.object(
+            adapter.time, "sleep"
+        ) as sleep:
+
+            result = self.backend.put_package(
+                self.publication, self.source
+            )
+
+        self.assertEqual(result, "PACKAGE_PUBLISHED")
+
+        upload.assert_called_once()
+
+        self.assertEqual(
+            [item.kwargs["method"] for item in api.call_args_list],
+            ["POST", "PATCH"],
+        )
+
+        self.assertEqual(
+            [item.args[0] for item in sleep.call_args_list],
+            [1, 2],
+        )
+
+        payload = api.call_args_list[1].args[1]
+
+        self.assertEqual(payload["tag_name"], self.tag)
+        self.assertEqual(payload["target_commitish"], self.head)
+        self.assertEqual(payload["name"], self.tag)
+        self.assertEqual(payload["body"], draft["body"])
+        self.assertFalse(payload["draft"])
+        self.assertFalse(payload["prerelease"])
+
     def test_new_release_flow(self):
         draft = dict(self.item, draft=True)
 
@@ -530,7 +726,15 @@ class GitHubBackendTests(unittest.TestCase):
         upload.assert_not_called()
         api.assert_called_once_with(
             adapter.API_ROOT + "/releases/100",
-            {"draft": False, "make_latest": "false"},
+            {
+                "tag_name": self.tag,
+                "target_commitish": self.head,
+                "name": self.tag,
+                "body": draft["body"],
+                "draft": False,
+                "prerelease": False,
+                "make_latest": "false",
+            },
             method="PATCH",
         )
 
