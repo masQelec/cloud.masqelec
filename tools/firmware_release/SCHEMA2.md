@@ -86,7 +86,7 @@ This addresses a previously observed draft tag mutation
 during a GitHub PATCH operation.
 
 The revised PATCH behavior is covered by automated tests.
-Live GitHub validation of this revised behavior is pending.
+Live GitHub validation passed for both NG and NE publications.
 
 ## Recovery
 
@@ -104,7 +104,7 @@ Never regenerate the signing key during recovery.
 Never overwrite an existing production release to bypass
 sequence or ownership validation.
 
-## Existing production state
+## Previous production state before schema 2
 
 NG:
 
@@ -126,7 +126,7 @@ NE:
 - Asset SHA256:
   b8d9b8503bb8d45cb37fff5c4bda6b25991cf0cd7404b6d6bdb777de38072d7a
 
-## Next production publications
+## Schema 2 publication plan (executed)
 
 NG:
 
@@ -181,3 +181,64 @@ Coverage includes:
 
 No production publication was performed during these
 automated tests.
+
+
+## Final production results
+
+Date: 2026-12-05
+
+G3BD-P334D36K6: PASS
+
+NG:
+- Tag: firmware-21-ng-000004
+- Manifest schema: 2
+- Sequence: 4
+- Release ID: 469896583
+- Asset ID: 834637990
+- Asset size: 256604160 bytes
+
+NE:
+- Tag: firmware-21-ne-000003
+- Manifest schema: 2
+- Sequence: 3
+- Release ID: 469897374
+- Asset ID: 834641623
+- Asset size: 272025600 bytes
+
+Both public releases were verified successfully.
+
+GitHub asset digests matched their signed manifests.
+Remote signed metadata matched the prepared files.
+Administrative journals were closed.
+Previous releases were preserved.
+No manual draft correction was required.
+
+The two publications completed on their first
+execution using the revised publisher.
+
+Delayed draft visibility recovery was not specifically
+observed during this publication.
+
+Production commit:
+edffae0caa90edbd6e0bde4f492e1fcb8db9e67c
+
+MASTER validation:
+G3BD-P334D36K7: PASS
+
+The device accepted NG sequence 4 and returned UP_TO_DATE.
+No firmware reinstallation was necessary.
+
+## Administrative lesson
+
+Temporary metadata extracted from previous publication
+envelopes must use safe file permissions.
+
+Use umask 077 before creating manifest.json and manifest.sig.
+
+The publisher correctly rejected group-writable metadata
+with UNSAFE_INPUT_FILE during preparation.
+
+Temporary permissions were corrected to 0600 and the
+original signed contents were independently verified.
+
+Do not weaken the publisher's safe_file validation.
