@@ -5,24 +5,29 @@
   "packages": [
     {
       "target": "Amlogic-ne.aarch64",
-      "version": "21.2.13",
-      "path": "pvr/tvheadend/Amlogic-ne.aarch64/service.tvheadend43-21.2.13.zip",
-      "size": 34653331,
-      "sha256": "e384aaebaf403ee373b4a7dc85dc8b258f6d9b9735bc5dbd1511e9c8568983b4",
-      "validated_builds": []
+      "version": "21.3.21",
+      "path": "pvr/tvheadend/Amlogic-ne.aarch64/service.tvheadend43-21.3.21.zip",
+      "validated_builds": [
+        {
+          "version_id": "21.3.3",
+          "build": "21.3.3-Omega_devel_20261208223917"
+        }
+      ],
+      "size": 34703634,
+      "sha256": "e4cf25db6248b2ed1f82736baa06d81e95b29354ac6abed77b977f457a277f0e"
     },
     {
       "target": "Amlogic-ng.arm",
-      "version": "21.2.13",
-      "path": "pvr/tvheadend/Amlogic-ng.arm/service.tvheadend43-21.2.13.zip",
-      "size": 32663886,
-      "sha256": "147d64e4d0c99ccf5f6cbb5bc5fa0baa4eb6b2c8469ef48dcaeddc82a8f39654",
+      "version": "21.3.21",
+      "path": "pvr/tvheadend/Amlogic-ng.arm/service.tvheadend43-21.3.21.zip",
       "validated_builds": [
         {
-          "version_id": "21.2.5",
-          "build": "21.2.5-Omega_devel_20250919152246"
+          "version_id": "21.3.3",
+          "build": "21.3.3-Omega_devel_20261208223744"
         }
-      ]
+      ],
+      "size": 32716291,
+      "sha256": "4a54d8ba86c957d7ef205670592ad93ac7cd978b505da304138da4893e235956"
     }
   ]
 }

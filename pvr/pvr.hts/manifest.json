@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "targets": {
+    "Amlogic-ne.aarch64": {
+      "build": "21.3.3-Omega_devel_20261208223917",
+      "version": "21.3.0",
+      "size": 540200,
+      "sha256": "1c7f0cb854caa4a3019363cb2bb2ec0c634ba8ae137ef5ebae32596bedeb2b34"
+    },
+    "Amlogic-ng.arm": {
+      "build": "21.3.3-Omega_devel_20261208223744",
+      "version": "21.3.0",
+      "size": 518598,
+      "sha256": "fb054aea03933a54abbe417a7080ff2be50a3d652da1f39340ce0e328c0f86f2"
+    }
+  }
+}
