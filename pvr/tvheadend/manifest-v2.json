@@ -1,0 +1,49 @@
+{
+  "schema": 1,
+  "addon_id": "service.tvheadend43",
+  "kodi_major": 21,
+  "packages": [
+    {
+      "target": "Amlogic-ng.arm",
+      "version": "21.3.23",
+      "path": "pvr/tvheadend/Amlogic-ng.arm/service.tvheadend43-21.3.23.zip",
+      "size": 32720645,
+      "sha256": "d490feae19bca1a05d5d99e56be791fc290cd38f0dcbcc1268eb8c316eeec1fa",
+      "validated_builds": [
+        {
+          "version_id": "21.3.4",
+          "build": "21.3.4-Omega_devel_20261209213100"
+        },
+        {
+          "version_id": "21.3.4",
+          "build": "21.3.4-Omega_devel_20261210010150"
+        },
+        {
+          "version_id": "21.3.4",
+          "build": "21.3.4-Omega_devel_20261210074517"
+        }
+      ]
+    },
+    {
+      "target": "Amlogic-ne.aarch64",
+      "version": "21.3.23",
+      "path": "pvr/tvheadend/Amlogic-ne.aarch64/service.tvheadend43-21.3.23.zip",
+      "size": 34707050,
+      "sha256": "d20d1c6151959e67a836fc71f1080d652384b451e609392a0b84339bfe902a4d",
+      "validated_builds": [
+        {
+          "version_id": "21.3.4",
+          "build": "21.3.4-Omega_devel_20261209213100"
+        },
+        {
+          "version_id": "21.3.4",
+          "build": "21.3.4-Omega_devel_20261210010150"
+        },
+        {
+          "version_id": "21.3.4",
+          "build": "21.3.4-Omega_devel_20261210074517"
+        }
+      ]
+    }
+  ]
+}

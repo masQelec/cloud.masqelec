@@ -1,0 +1,65 @@
+{
+  "schema": 1,
+  "addon_id": "pvr.hts",
+  "kodi_major": 21,
+  "packages": [
+    {
+      "target": "Amlogic-ng.arm",
+      "version": "21.3.2",
+      "path": "pvr/pvr.hts/Amlogic-ng.arm/pvr.hts-21.3.2.zip",
+      "size": 494158,
+      "sha256": "f1788a858ea65e8494f3f1b0e903922901ef362eab2f41573771652530c75213",
+      "validated_builds": [
+        {
+          "version_id": "21.3.4",
+          "build": "21.3.4-Omega_devel_20261209195402",
+          "factory_sha256": "58700ab74663b7987a0fae71e73d882c6cc94cc0b57df3ca215bb35e0219d32b"
+        },
+        {
+          "version_id": "21.3.4",
+          "build": "21.3.4-Omega_devel_20261209213100",
+          "factory_sha256": "58700ab74663b7987a0fae71e73d882c6cc94cc0b57df3ca215bb35e0219d32b"
+        },
+        {
+          "version_id": "21.3.4",
+          "build": "21.3.4-Omega_devel_20261210010150",
+          "factory_sha256": "b04a9abc707966c75317d5d8e42e583445c541374438376fe3e2c31a26eb958e"
+        },
+        {
+          "version_id": "21.3.4",
+          "build": "21.3.4-Omega_devel_20261210074517",
+          "factory_sha256": "b04a9abc707966c75317d5d8e42e583445c541374438376fe3e2c31a26eb958e"
+        }
+      ]
+    },
+    {
+      "target": "Amlogic-ne.aarch64",
+      "version": "21.3.2",
+      "path": "pvr/pvr.hts/Amlogic-ne.aarch64/pvr.hts-21.3.2.zip",
+      "size": 513817,
+      "sha256": "bbbc1e738f59a267568b10b7fcb640be7d0b33fa81f11dfb31dd1d25434b0dad",
+      "validated_builds": [
+        {
+          "version_id": "21.3.4",
+          "build": "21.3.4-Omega_devel_20261209195402",
+          "factory_sha256": "e9a5adc3e4af2132168b374e081fca51ad4b9f561726ae343d38c655d641affb"
+        },
+        {
+          "version_id": "21.3.4",
+          "build": "21.3.4-Omega_devel_20261209213100",
+          "factory_sha256": "e9a5adc3e4af2132168b374e081fca51ad4b9f561726ae343d38c655d641affb"
+        },
+        {
+          "version_id": "21.3.4",
+          "build": "21.3.4-Omega_devel_20261210010150",
+          "factory_sha256": "74483c54e0870910d742c3d94c51984bbd4c4f55de0cf25077ed6e886339a074"
+        },
+        {
+          "version_id": "21.3.4",
+          "build": "21.3.4-Omega_devel_20261210074517",
+          "factory_sha256": "74483c54e0870910d742c3d94c51984bbd4c4f55de0cf25077ed6e886339a074"
+        }
+      ]
+    }
+  ]
+}
