@@ -29,6 +29,11 @@
           "version_id": "21.3.4",
           "build": "21.3.4-Omega_devel_20261210074517",
           "factory_sha256": "b04a9abc707966c75317d5d8e42e583445c541374438376fe3e2c31a26eb958e"
+        },
+        {
+          "version_id": "21.3.5",
+          "build": "21.3.5-Omega_devel_20261213173042",
+          "factory_sha256": "b04a9abc707966c75317d5d8e42e583445c541374438376fe3e2c31a26eb958e"
         }
       ]
     },
@@ -57,6 +62,11 @@
         {
           "version_id": "21.3.4",
           "build": "21.3.4-Omega_devel_20261210074517",
+          "factory_sha256": "74483c54e0870910d742c3d94c51984bbd4c4f55de0cf25077ed6e886339a074"
+        },
+        {
+          "version_id": "21.3.5",
+          "build": "21.3.5-Omega_devel_20261213173042",
           "factory_sha256": "74483c54e0870910d742c3d94c51984bbd4c4f55de0cf25077ed6e886339a074"
         }
       ]
