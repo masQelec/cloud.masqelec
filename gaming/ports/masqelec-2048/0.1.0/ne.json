@@ -1,0 +1,184 @@
+{
+  "architecture": "ne",
+  "core": "core/2048_libretro.so",
+  "core_sha256": "869e9e02aeca6be9e7e16d928e511279662913caa409dc049ffd1f6c093f5677",
+  "dependencies": {
+    "2048_libretro.so": {
+      "interpreter": null,
+      "mali_warning_indices": [],
+      "needed": [
+        "libm.so.6",
+        "libc.so.6"
+      ],
+      "required_symbols": 29,
+      "soname": null
+    },
+    "ld-linux-aarch64.so.1": {
+      "interpreter": null,
+      "mali_warning_indices": [],
+      "needed": [],
+      "required_symbols": 0,
+      "role": "sysroot-reference",
+      "sha256": "0c9428bc799a2ed581873e692faeb83e3ecb80f971a99259d9997cdd484fe85b",
+      "soname": "ld-linux-aarch64.so.1"
+    },
+    "libc.so.6": {
+      "interpreter": "/usr/lib/ld-linux-aarch64.so.1",
+      "mali_warning_indices": [],
+      "needed": [
+        "ld-linux-aarch64.so.1"
+      ],
+      "required_symbols": 19,
+      "role": "sysroot-reference",
+      "sha256": "c017a1c5cddd33d35d89fd0587deef2388c5e8c795dd9637832d5c2821a622f0",
+      "soname": "libc.so.6"
+    },
+    "libm.so.6": {
+      "interpreter": null,
+      "mali_warning_indices": [],
+      "needed": [
+        "libc.so.6"
+      ],
+      "required_symbols": 8,
+      "role": "sysroot-reference",
+      "sha256": "d3fccf19e7a5ca422c8255b1eb2bdf0ef2a7562a0c243b53c3e199487a69ee35",
+      "soname": "libm.so.6"
+    }
+  },
+  "engine": "libretro",
+  "frontend_required": "RetroArch / Libretro API 1",
+  "gamingcloud": {
+    "cover": {
+      "bytes": 1619,
+      "license": "Original masQelec; MIT propuesto, pendiente de aprobación",
+      "path": "gaming/media/sha256/ff/ff45a3d5fbac642e4f3e5c0f80f0bee8fb8da97617f3db1b49ecde657bd756bf",
+      "sha256": "ff45a3d5fbac642e4f3e5c0f80f0bee8fb8da97617f3db1b49ecde657bd756bf",
+      "type": "image/png"
+    },
+    "files": [
+      {
+        "bytes": 77456,
+        "path": "ports/masqelec-2048/0.1.0/ne/core/2048_libretro.so",
+        "scope": "ne",
+        "sha256": "869e9e02aeca6be9e7e16d928e511279662913caa409dc049ffd1f6c093f5677",
+        "strategy": "LOCAL_TECHNICAL"
+      }
+    ],
+    "launcher": {
+      "bytes": 242,
+      "path": "ports_scripts/masqelec-2048/0.1.0/masqelec-2048.sh",
+      "scope": "common",
+      "sha256": "ab22ecd76a4038b24c1ec2d29da83c6b86bebcd318e901f5265e441c816882c9",
+      "strategy": "LOCAL_TECHNICAL"
+    },
+    "notices": [
+      {
+        "bytes": 1254,
+        "path": "ports/masqelec-2048/0.1.0/common/licenses/MIT.proposed",
+        "sha256": "bd8222bf624e47107d29bc63192c46b33197c7e87b3ded41e6d75dc5ad68203e"
+      },
+      {
+        "bytes": 1212,
+        "path": "ports/masqelec-2048/0.1.0/common/licenses/Unlicense.txt",
+        "sha256": "6a90b88421a0d9b090e121daa11b3c6d55eed5eeb3281a2fcc454d6a28b5547c"
+      },
+      {
+        "bytes": 210471,
+        "path": "ports/masqelec-2048/0.1.0/common/licenses/libretro-header-with-MIT.h",
+        "sha256": "e73a4ba2f1967b9df10cbe9f1354de31cee3ccf4fa666f82fbddb12b7b8bab68"
+      }
+    ],
+    "original_assets_required": false,
+    "persistent": {
+      "location": "local",
+      "paths": [
+        "saves"
+      ]
+    },
+    "preparation_bytes": 0,
+    "production_archive_sha256": "076c1afa2550763ae5679b5b821877ccf23d4d69f5643000ae7f27827e93a41d",
+    "production_manifest_sha256": "3b13f7a5bad4a2e971c4a80f02eb50619c4313c90e7d5b55ec259ebcc4a2db61",
+    "runtimes": [],
+    "technical_cache_bytes": 77698,
+    "user_supplied_resources": []
+  },
+  "id": "masqelec-2048",
+  "input_sha256": {
+    "COPYING": "6a90b88421a0d9b090e121daa11b3c6d55eed5eeb3281a2fcc454d6a28b5547c",
+    "game.h": "88aab011b61da643dca18117f3c45bc1d3f216d7c3b5b030d00f67ec509c1eee",
+    "game_noncairo.c": "840add589644a9c0248d8af8b5e0882c095dd9241960e2cc44576db7439c47e7",
+    "game_shared.c": "7f612b843323089cfb01866d80544d0c4021f04823bc6c7206ed495a3d3f2e13",
+    "game_shared.h": "b9b8e23bc73badc9ff8e9c4b4b5f8b8e8fa2e9d98919b20fcbe6ea8fa384aa1c",
+    "glyphs.h": "eed69c437f90361cd723ac3dec3de512376aa05972a0348ef06e8b4b96769af5",
+    "libretro-common/include/libretro.h": "e73a4ba2f1967b9df10cbe9f1354de31cee3ccf4fa666f82fbddb12b7b8bab68",
+    "libretro.c": "e1ece03ebe7462ffe9da60b2715cc0eb20aa8cd51f19555d43e56f61002b2f0f",
+    "link.T": "bb021a24b869233bb8187a42f47ac7d1e9dc935e90c453c3036e2484e8089344",
+    "save.c": "9ff1d5314bd008b06467eef511aa552bb778c36b90d53812bf29c0e061098a33",
+    "save.h": "4ac0e8ab3a325a354df032e24807ffcd3c53c64006c6578b2d142ce7d797eb64",
+    "state.c": "b59cea278ee21c15c06cd2b3fd50fd9d400151e2f7b66704a030f0b7a9d78f94",
+    "state.h": "111d2dd1b6719e66d6f0ab35b5bfee940cad0951cc8021fd8895a92007f0f360"
+  },
+  "interpreter": null,
+  "license": {
+    "notice": "ports-src/2048/LICENSE.masqelec.proposed",
+    "reviewed": false,
+    "spdx": "Unlicense AND MIT",
+    "status": "experimental; MIT adicional propuesto"
+  },
+  "patch_sha256": "216a01a9f403ac36d945a1fec2c0c5b27b6536bd982c8c4f8451423fcb00c985",
+  "payload_bytes": 292637,
+  "payload_files": {
+    "EXECUTION.md": {
+      "bytes": 2244,
+      "sha256": "c5c640615c656b2b1be789e07752ae4ffbb6aabb23df6c11ab7faba2511df64f"
+    },
+    "core/2048_libretro.so": {
+      "bytes": 77456,
+      "sha256": "869e9e02aeca6be9e7e16d928e511279662913caa409dc049ffd1f6c093f5677"
+    },
+    "licenses/MIT.proposed": {
+      "bytes": 1254,
+      "sha256": "bd8222bf624e47107d29bc63192c46b33197c7e87b3ded41e6d75dc5ad68203e"
+    },
+    "licenses/Unlicense.txt": {
+      "bytes": 1212,
+      "sha256": "6a90b88421a0d9b090e121daa11b3c6d55eed5eeb3281a2fcc454d6a28b5547c"
+    },
+    "licenses/libretro-header-with-MIT.h": {
+      "bytes": 210471,
+      "sha256": "e73a4ba2f1967b9df10cbe9f1354de31cee3ccf4fa666f82fbddb12b7b8bab68"
+    }
+  },
+  "portmaster": {
+    "commit": "97e15aeef5da60ee1c450d3a3d2aed92fb5602b2",
+    "files": {
+      "ports/2048/2048.sh": "7da623e1097adfec66eeb86e59e98f7b57344e4e4d60978502c75640c20a2e0d",
+      "ports/2048/README.md": "f485a45e9d47946e2f12048ff3f3ddab99541e3c1f3589f2dae265742588a9e1",
+      "ports/2048/port.json": "1fa5135227305085cc91826f337aef3c66911b7e3ca07237313b3e79269e8177"
+    },
+    "repository": "PortsMaster/PortMaster-New"
+  },
+  "profile_sha256": "ea9681861d11a30a5fbf113221a5308c50e2053f4971f00a6733554300b74004",
+  "publication": "blocked",
+  "schema_version": 1,
+  "source": {
+    "commit": "39333f7b13dc4daea7c151d9c38d22b961246343",
+    "url": "https://github.com/libretro/libretro-2048"
+  },
+  "storage": {
+    "install_bytes": null,
+    "persistent_paths": [
+      "saves/"
+    ],
+    "save_format": "masqelec-2048.v1",
+    "source": "RETRO_ENVIRONMENT_GET_SAVE_DIRECTORY",
+    "temporary_bytes": null
+  },
+  "validation": {
+    "abi": "pass",
+    "dependencies": "pass-build-reference",
+    "lab": "not_run",
+    "physical": "not_run"
+  },
+  "version": "0.1.0"
+}

@@ -1,0 +1,862 @@
+{
+  "architecture": "ng",
+  "build": {
+    "cmake": [
+      "-DENABLE_SDL2_MIXER=ON",
+      "-DENABLE_SDL2_NET=OFF"
+    ],
+    "optimization": "-O2 -DNDEBUG -ffile-prefix-map=<source>=/usr/src/chocolate-doom",
+    "patches": [
+      {
+        "path": "ports-src/chocolate-doom/wad-io.patch",
+        "sha256": "fa26c1ff58415349211ef91c0a75e19e5d7c7ba866ccfcaa8d28554574e8dd7c"
+      }
+    ],
+    "tools": {
+      "/usr/bin/cmake": "6e1dccda39845415d68eabb934c598998949c99ec4668625d571aee1827b05c7",
+      "/usr/bin/ninja": "91e9548850cda2799facfdaa7abe33f9e978832f85e98212255708a7bbe437f2"
+    }
+  },
+  "dependencies": {
+    "chocolate-doom": {
+      "interpreter": "/lib/ld-linux-armhf.so.3",
+      "mali_warning_indices": [],
+      "needed": [
+        "libm.so.6",
+        "libSDL2-2.0.so.0",
+        "libSDL2_mixer-2.0.so.0",
+        "libc.so.6"
+      ],
+      "required_symbols": 185,
+      "soname": null
+    },
+    "ld-linux-armhf.so.3": {
+      "interpreter": null,
+      "mali_warning_indices": [],
+      "needed": [],
+      "required_symbols": 0,
+      "role": "sysroot-reference",
+      "sha256": "9a2bc3d83bce68726e9ad6d59e5adbf2c16a6a2cb222dc7e1af1fec62acdeaea",
+      "soname": "ld-linux-armhf.so.3"
+    },
+    "libEGL.so": {
+      "glibc_compatibility": [
+        {
+          "from": "libpthread.so.0",
+          "resolved_by": "libc.so.6",
+          "symbol": "__errno_location",
+          "version": "GLIBC_2.4"
+        },
+        {
+          "from": "libpthread.so.0",
+          "resolved_by": "libc.so.6",
+          "symbol": "accept",
+          "version": "GLIBC_2.4"
+        },
+        {
+          "from": "librt.so.1",
+          "resolved_by": "libc.so.6",
+          "symbol": "clock_gettime",
+          "version": "GLIBC_2.4"
+        },
+        {
+          "from": "libpthread.so.0",
+          "resolved_by": "libc.so.6",
+          "symbol": "close",
+          "version": "GLIBC_2.4"
+        },
+        {
+          "from": "libpthread.so.0",
+          "resolved_by": "libc.so.6",
+          "symbol": "connect",
+          "version": "GLIBC_2.4"
+        },
+        {
+          "from": "libdl.so.2",
+          "resolved_by": "libc.so.6",
+          "symbol": "dlclose",
+          "version": "GLIBC_2.4"
+        },
+        {
+          "from": "libdl.so.2",
+          "resolved_by": "libc.so.6",
+          "symbol": "dlerror",
+          "version": "GLIBC_2.4"
+        },
+        {
+          "from": "libdl.so.2",
+          "resolved_by": "libc.so.6",
+          "symbol": "dlopen",
+          "version": "GLIBC_2.4"
+        },
+        {
+          "from": "libdl.so.2",
+          "resolved_by": "libc.so.6",
+          "symbol": "dlsym",
+          "version": "GLIBC_2.4"
+        },
+        {
+          "from": "libpthread.so.0",
+          "resolved_by": "libc.so.6",
+          "symbol": "fcntl",
+          "version": "GLIBC_2.4"
+        },
+        {
+          "from": "libpthread.so.0",
+          "resolved_by": "libc.so.6",
+          "symbol": "fork",
+          "version": "GLIBC_2.4"
+        },
+        {
+          "from": "libpthread.so.0",
+          "resolved_by": "libc.so.6",
+          "symbol": "longjmp",
+          "version": "GLIBC_2.4"
+        },
+        {
+          "from": "libpthread.so.0",
+          "resolved_by": "libc.so.6",
+          "symbol": "lseek",
+          "version": "GLIBC_2.4"
+        },
+        {
+          "from": "libpthread.so.0",
+          "resolved_by": "libc.so.6",
+          "symbol": "lseek64",
+          "version": "GLIBC_2.4"
+        },
+        {
+          "from": "libpthread.so.0",
+          "resolved_by": "libc.so.6",
+          "symbol": "msync",
+          "version": "GLIBC_2.4"
+        },
+        {
+          "from": "libpthread.so.0",
+          "resolved_by": "libc.so.6",
+          "symbol": "open",
+          "version": "GLIBC_2.4"
+        },
+        {
+          "from": "libpthread.so.0",
+          "resolved_by": "libc.so.6",
+          "symbol": "open64",
+          "version": "GLIBC_2.4"
+        },
+        {
+          "from": "libpthread.so.0",
+          "resolved_by": "libc.so.6",
+          "symbol": "pread64",
+          "version": "GLIBC_2.4"
+        },
+        {
+          "from": "libpthread.so.0",
+          "resolved_by": "libc.so.6",
+          "symbol": "pthread_cond_broadcast",
+          "version": "GLIBC_2.4"
+        },
+        {
+          "from": "libpthread.so.0",
+          "resolved_by": "libc.so.6",
+          "symbol": "pthread_cond_destroy",
+          "version": "GLIBC_2.4"
+        },
+        {
+          "from": "libpthread.so.0",
+          "resolved_by": "libc.so.6",
+          "symbol": "pthread_cond_init",
+          "version": "GLIBC_2.4"
+        },
+        {
+          "from": "libpthread.so.0",
+          "resolved_by": "libc.so.6",
+          "symbol": "pthread_cond_timedwait",
+          "version": "GLIBC_2.4"
+        },
+        {
+          "from": "libpthread.so.0",
+          "resolved_by": "libc.so.6",
+          "symbol": "pthread_cond_wait",
+          "version": "GLIBC_2.4"
+        },
+        {
+          "from": "libpthread.so.0",
+          "resolved_by": "libc.so.6",
+          "symbol": "pthread_condattr_destroy",
+          "version": "GLIBC_2.4"
+        },
+        {
+          "from": "libpthread.so.0",
+          "resolved_by": "libc.so.6",
+          "symbol": "pthread_condattr_init",
+          "version": "GLIBC_2.4"
+        },
+        {
+          "from": "libpthread.so.0",
+          "resolved_by": "libc.so.6",
+          "symbol": "pthread_condattr_setclock",
+          "version": "GLIBC_2.4"
+        },
+        {
+          "from": "libpthread.so.0",
+          "resolved_by": "libc.so.6",
+          "symbol": "pthread_create",
+          "version": "GLIBC_2.4"
+        },
+        {
+          "from": "libpthread.so.0",
+          "resolved_by": "libc.so.6",
+          "symbol": "pthread_getspecific",
+          "version": "GLIBC_2.4"
+        },
+        {
+          "from": "libpthread.so.0",
+          "resolved_by": "libc.so.6",
+          "symbol": "pthread_join",
+          "version": "GLIBC_2.4"
+        },
+        {
+          "from": "libpthread.so.0",
+          "resolved_by": "libc.so.6",
+          "symbol": "pthread_key_create",
+          "version": "GLIBC_2.4"
+        },
+        {
+          "from": "libpthread.so.0",
+          "resolved_by": "libc.so.6",
+          "symbol": "pthread_key_delete",
+          "version": "GLIBC_2.4"
+        },
+        {
+          "from": "libpthread.so.0",
+          "resolved_by": "libc.so.6",
+          "symbol": "pthread_mutex_destroy",
+          "version": "GLIBC_2.4"
+        },
+        {
+          "from": "libpthread.so.0",
+          "resolved_by": "libc.so.6",
+          "symbol": "pthread_mutex_init",
+          "version": "GLIBC_2.4"
+        },
+        {
+          "from": "libpthread.so.0",
+          "resolved_by": "libc.so.6",
+          "symbol": "pthread_mutex_lock",
+          "version": "GLIBC_2.4"
+        },
+        {
+          "from": "libpthread.so.0",
+          "resolved_by": "libc.so.6",
+          "symbol": "pthread_mutex_unlock",
+          "version": "GLIBC_2.4"
+        },
+        {
+          "from": "libpthread.so.0",
+          "resolved_by": "libc.so.6",
+          "symbol": "pthread_mutexattr_destroy",
+          "version": "GLIBC_2.4"
+        },
+        {
+          "from": "libpthread.so.0",
+          "resolved_by": "libc.so.6",
+          "symbol": "pthread_mutexattr_init",
+          "version": "GLIBC_2.4"
+        },
+        {
+          "from": "libpthread.so.0",
+          "resolved_by": "libc.so.6",
+          "symbol": "pthread_mutexattr_settype",
+          "version": "GLIBC_2.4"
+        },
+        {
+          "from": "libpthread.so.0",
+          "resolved_by": "libc.so.6",
+          "symbol": "pthread_once",
+          "version": "GLIBC_2.4"
+        },
+        {
+          "from": "libpthread.so.0",
+          "resolved_by": "libc.so.6",
+          "symbol": "pthread_rwlock_destroy",
+          "version": "GLIBC_2.4"
+        },
+        {
+          "from": "libpthread.so.0",
+          "resolved_by": "libc.so.6",
+          "symbol": "pthread_rwlock_init",
+          "version": "GLIBC_2.4"
+        },
+        {
+          "from": "libpthread.so.0",
+          "resolved_by": "libc.so.6",
+          "symbol": "pthread_self",
+          "version": "GLIBC_2.4"
+        },
+        {
+          "from": "libpthread.so.0",
+          "resolved_by": "libc.so.6",
+          "symbol": "pthread_setschedparam",
+          "version": "GLIBC_2.4"
+        },
+        {
+          "from": "libpthread.so.0",
+          "resolved_by": "libc.so.6",
+          "symbol": "pthread_setspecific",
+          "version": "GLIBC_2.4"
+        },
+        {
+          "from": "libpthread.so.0",
+          "resolved_by": "libc.so.6",
+          "symbol": "pthread_sigmask",
+          "version": "GLIBC_2.4"
+        },
+        {
+          "from": "libpthread.so.0",
+          "resolved_by": "libc.so.6",
+          "symbol": "raise",
+          "version": "GLIBC_2.4"
+        },
+        {
+          "from": "libpthread.so.0",
+          "resolved_by": "libc.so.6",
+          "symbol": "read",
+          "version": "GLIBC_2.4"
+        },
+        {
+          "from": "libpthread.so.0",
+          "resolved_by": "libc.so.6",
+          "symbol": "recv",
+          "version": "GLIBC_2.4"
+        },
+        {
+          "from": "libpthread.so.0",
+          "resolved_by": "libc.so.6",
+          "symbol": "sem_destroy",
+          "version": "GLIBC_2.4"
+        },
+        {
+          "from": "libpthread.so.0",
+          "resolved_by": "libc.so.6",
+          "symbol": "sem_init",
+          "version": "GLIBC_2.4"
+        },
+        {
+          "from": "libpthread.so.0",
+          "resolved_by": "libc.so.6",
+          "symbol": "sem_post",
+          "version": "GLIBC_2.4"
+        },
+        {
+          "from": "libpthread.so.0",
+          "resolved_by": "libc.so.6",
+          "symbol": "sem_timedwait",
+          "version": "GLIBC_2.4"
+        },
+        {
+          "from": "libpthread.so.0",
+          "resolved_by": "libc.so.6",
+          "symbol": "sem_trywait",
+          "version": "GLIBC_2.4"
+        },
+        {
+          "from": "libpthread.so.0",
+          "resolved_by": "libc.so.6",
+          "symbol": "sem_wait",
+          "version": "GLIBC_2.4"
+        },
+        {
+          "from": "libpthread.so.0",
+          "resolved_by": "libc.so.6",
+          "symbol": "send",
+          "version": "GLIBC_2.4"
+        },
+        {
+          "from": "libpthread.so.0",
+          "resolved_by": "libc.so.6",
+          "symbol": "sigaction",
+          "version": "GLIBC_2.4"
+        },
+        {
+          "from": "libpthread.so.0",
+          "resolved_by": "libc.so.6",
+          "symbol": "wait",
+          "version": "GLIBC_2.4"
+        },
+        {
+          "from": "libpthread.so.0",
+          "resolved_by": "libc.so.6",
+          "symbol": "waitpid",
+          "version": "GLIBC_2.4"
+        },
+        {
+          "from": "libpthread.so.0",
+          "resolved_by": "libc.so.6",
+          "symbol": "write",
+          "version": "GLIBC_2.4"
+        }
+      ],
+      "interpreter": null,
+      "mali_warning_indices": [],
+      "needed": [
+        "libdl.so.2",
+        "libpthread.so.0",
+        "librt.so.1",
+        "libm.so.6",
+        "libstdc++.so.6",
+        "libgcc_s.so.1",
+        "libc.so.6",
+        "ld-linux-armhf.so.3"
+      ],
+      "required_symbols": 351,
+      "role": "sysroot-reference",
+      "sha256": "02d5a08ff6bb9cc019b87a2ec3f4f13aad12bd30f6190fda26edcdba031fd3c2",
+      "soname": null
+    },
+    "libSDL2-2.0.so.0": {
+      "interpreter": null,
+      "mali_warning_indices": [],
+      "needed": [
+        "libm.so.6",
+        "libEGL.so",
+        "libc.so.6"
+      ],
+      "required_symbols": 188,
+      "role": "runtime",
+      "sha256": "ba45d8b38dab6095228b5823ca2cc607c35b0ef5ec755be1c138c752cb133efe",
+      "soname": "libSDL2-2.0.so.0"
+    },
+    "libSDL2_mixer-2.0.so.0": {
+      "interpreter": null,
+      "mali_warning_indices": [],
+      "needed": [
+        "libSDL2-2.0.so.0",
+        "libc.so.6"
+      ],
+      "required_symbols": 86,
+      "role": "runtime",
+      "sha256": "96289aefa932e9883c036a7422485a80e97bcf030cc9ca0f7c74091192867dea",
+      "soname": "libSDL2_mixer-2.0.so.0"
+    },
+    "libc.so.6": {
+      "interpreter": "/usr/lib/ld-linux-armhf.so.3",
+      "mali_warning_indices": [],
+      "needed": [
+        "ld-linux-armhf.so.3"
+      ],
+      "required_symbols": 19,
+      "role": "sysroot-reference",
+      "sha256": "fb30b9f2ada41ed525f38e0b2c1a6fdbad8f964c9a56a00d314d70f6c12afd1d",
+      "soname": "libc.so.6"
+    },
+    "libdl.so.2": {
+      "interpreter": null,
+      "mali_warning_indices": [],
+      "needed": [
+        "libc.so.6"
+      ],
+      "required_symbols": 0,
+      "role": "sysroot-reference",
+      "sha256": "3ff38ffb8a9a3f6392afe490ac8a4631f1ddaa5c315ac761239c50e4c769b021",
+      "soname": "libdl.so.2"
+    },
+    "libgcc_s.so.1": {
+      "interpreter": null,
+      "mali_warning_indices": [],
+      "needed": [
+        "libc.so.6"
+      ],
+      "required_symbols": 8,
+      "role": "toolchain-reference",
+      "sha256": "b05047ba478d4ee9b786a3e7659c16f846f9c954fc210ced638f5681bae85468",
+      "soname": "libgcc_s.so.1"
+    },
+    "libm.so.6": {
+      "interpreter": null,
+      "mali_warning_indices": [],
+      "needed": [
+        "libc.so.6"
+      ],
+      "required_symbols": 8,
+      "role": "sysroot-reference",
+      "sha256": "9a19231b5e72e9d116a9cdf016c4dae35a4426fdae3fee88448c19dc9883ac09",
+      "soname": "libm.so.6"
+    },
+    "libpthread.so.0": {
+      "interpreter": null,
+      "mali_warning_indices": [],
+      "needed": [
+        "libc.so.6"
+      ],
+      "required_symbols": 0,
+      "role": "sysroot-reference",
+      "sha256": "c221903fcd881fcdade20b5058c20c3bf1ad37a67339b90a4d26d08427ed47e8",
+      "soname": "libpthread.so.0"
+    },
+    "librt.so.1": {
+      "interpreter": null,
+      "mali_warning_indices": [],
+      "needed": [
+        "libc.so.6",
+        "ld-linux-armhf.so.3"
+      ],
+      "required_symbols": 4,
+      "role": "sysroot-reference",
+      "sha256": "b1176d500e8287402750236392ec9033477d4ee8f9f82149e902ce090aa83407",
+      "soname": "librt.so.1"
+    },
+    "libstdc++.so.6": {
+      "interpreter": null,
+      "mali_warning_indices": [],
+      "needed": [
+        "libm.so.6",
+        "libc.so.6",
+        "ld-linux-armhf.so.3",
+        "libgcc_s.so.1"
+      ],
+      "required_symbols": 192,
+      "role": "sysroot-reference",
+      "sha256": "5f49b82bd02bb6db01e5c1a648826960e7d3ade58da6c1031170e365275a35ac",
+      "soname": "libstdc++.so.6"
+    }
+  },
+  "engine": "native-sdl2",
+  "executable": "bin/chocolate-doom",
+  "executable_sha256": "1d3e36aa60f482ecf7ab2d0b50ceb8228395f1c1224a0f63540f53677eeda428",
+  "gamingcloud": {
+    "common_assets": {
+      "archive_sha256": "3f9b264f3e3ce503b4fb7f6bdcb1f419d93c7b546f4df3e874dd878db9688f59",
+      "license": {
+        "credits": [
+          "CREDITS.txt",
+          "CREDITS-MUSIC.txt"
+        ],
+        "notice": "COPYING.txt",
+        "spdx": "BSD-3-Clause"
+      },
+      "source": {
+        "commit": "cfb8644b1a8dc7d7d2177e6a892ccaa2922bdaae",
+        "published_checksum_sha256": "01a627fa0c80b7446f4f435df6fffef8f354a9987b23870bc5ea5464ca82e977",
+        "url": "https://github.com/freedoom/freedoom/releases/tag/v0.13.0",
+        "version": "0.13.0"
+      }
+    },
+    "cover": {
+      "bytes": 1263,
+      "license": "Original masQelec; MIT propuesto, pendiente de aprobación",
+      "path": "gaming/media/sha256/da/da9850ca08a59fbc9fc26fb27cc475c907adc8d1c3e53301a0329546794d645e",
+      "sha256": "da9850ca08a59fbc9fc26fb27cc475c907adc8d1c3e53301a0329546794d645e",
+      "type": "image/png"
+    },
+    "files": [
+      {
+        "bytes": 770688,
+        "path": "ports/chocolate-doom/3.1.1/ng/bin/chocolate-doom",
+        "scope": "ng",
+        "sha256": "1d3e36aa60f482ecf7ab2d0b50ceb8228395f1c1224a0f63540f53677eeda428",
+        "strategy": "LOCAL_TECHNICAL"
+      },
+      {
+        "bytes": 412272,
+        "path": "ports/chocolate-doom/3.1.1/ng/lib/libSDL2_mixer-2.0.so.0",
+        "scope": "ng",
+        "sha256": "96289aefa932e9883c036a7422485a80e97bcf030cc9ca0f7c74091192867dea",
+        "strategy": "LOCAL_TECHNICAL"
+      },
+      {
+        "bytes": 28787748,
+        "path": "ports/chocolate-doom/3.1.1/common/data/freedoom2.wad",
+        "range_integrity": {
+          "chunk_bytes": 262144,
+          "digests": [
+            "656799d0a201306cdab5e6431deb3187f99c2e9ce39790366efaaffe14b5fa61",
+            "5069612f24e1e3d84aad3a9ef705c80b9610f1ca5b54fd62e18b0bcb84352692",
+            "7cc2809ddcb3aaf795d1c68aef289982a69a9daae44997cebf2f777f04e7c8de",
+            "7f1e2dd2e02b6bb91b6fd84f15814baf1dd6b17e2b81c04dd105bc53ab9b24e0",
+            "bd9e308294ad3216ef065541b4fb07536c990b66ea8e6d66391d3c66ab56b670",
+            "0091a7e5916aeb1cc241e13f287611577c11fa3f0d01826e5952b7c6a4c7ab99",
+            "702a2a3aed769566846310a89dcedeff40948de5d69014445bd3eae10781c53b",
+            "7a3f8e68ef7c8cd9bf37b8390ff71fbd3fe3fe6242e3510409aea8d7d1510270",
+            "3aa200146196ca63791fcd3535555f08a901db8dc124f195c1afd00be663844a",
+            "5a43f98feb553cad93eb2c4413d23fe73a446174925470195a9190b011d71370",
+            "154320365aff4a9a4682fa07963f0996b8cef3d02eb5dde451b83fbe4c528c8a",
+            "c4d6a4634ab2315cfddae3af4461284c0c2cec1269e58509e757038b12923101",
+            "c9729fb6a8c2851301514566a49aa65aa10494e7c751f9fd886f76c72a33c9b5",
+            "869cf48e4f0da22a21b9d77ed00a5dc8670b7a3d988864db48c21bc65a8ee874",
+            "06cdbbb8f10847db4ff9ab023582e95fb2eb20941fdf7e11234146f72631cce8",
+            "2fcc2838fac048a673e3ce8f2af550722986854fc79e268fd3291af38a61173b",
+            "098a5b9ddbd88fa2d96f4a430c30c2c21606747bb76a512ee1755d3fc9d1a9fd",
+            "2d131e5c2522e7033f9a71ee73e3d54e483147ab084f3b6b54d6978be1ee0df2",
+            "6625ec6199cb698bd863627b3538f34e395c5eb139571668ac3bc0688cc29acc",
+            "2f35d1b6782b16d1a87477f6a00803b15fcc9ec580a795067e42024c683a4795",
+            "223f8d0925d68f5ef5bfdd0cc3e8e9809808e8987ce2d3a68ac10a17e2925f4d",
+            "9d298cff1d690007a4125fb2d27ee15796c85e884d04b58e2a1d7168fac8989d",
+            "c41e908ccdd3798d5fba5c06b3de8a9a6de45d2620647bae2835045257a597d9",
+            "0b651dfbe9b3205c6ee7b61a7ce46fde1b43fc94300456b8f6bcd00c2a95c7cd",
+            "3ce40adc7f19a6949468c24439515e043224bee839219cb059f65bc2a5317382",
+            "41f7851fc7cd43fa67594a5a96b9da053f35278d1391697af8d91ee6ed17426b",
+            "02b5b7e4ba17fce4919b1db34e7e3a6df6cf42eef68111017dd681c9eaa106e2",
+            "86580eb99abec38f72595e8fc3cf707a38e5cd3ed2fc1ef5630a9e2c5d619464",
+            "20e4e6b1ac5bf020ec32746f3b90cc0aad3312219c39df6492919f0e1a918d09",
+            "13d95a96094258df9b15a2381714a3d3dc1db4a099625b6d054f1519dca865d4",
+            "1d63acbd1e2f6695c63e7409a70de49705a8d16202704beda2190b63e3bfdede",
+            "6161818ad54d805049e593b75e3649c212217597fccd9e477e68aca6c0d2b957",
+            "1cc069ec7273333b2046dcc5ada1beb86a1f64e9cd6d0a8b31de3fbe42bb9dfb",
+            "9fcc3bb88ccabae072b06802bf1f366ec2d16630060858edd03134849fc5299b",
+            "955061c9a2af16e275b234cf7b6a7330feaae508b161ee0672762e7e6c0c3eb3",
+            "b1ecef33f9966c5b0e6178438c031ba0bbc51ecad6574645445c0a1bdfc4c955",
+            "f4fb989a0b6604610360c5c95a828a42f22f18aa911630746ecc5f544427f30b",
+            "47ea0a0890b8a3a0fb0a7845f789dd64034e6c3c5678ccfca592b2f9ee3fde3f",
+            "0c1e8c37035a83e77a91b422961279febdb3ff922838c318c2b5398d51a9dbdd",
+            "0d058c2b85dacac58f5fc6182e9359e0032dd18acaab308f4207473879063d4e",
+            "b73dd3d1f3ba41ec7efdf64d45488620bfc3bcd921db2be9380e8793dbe8e047",
+            "e746da1dc4a8aa7f0d158fa56f21eba9adf305dadf5cc52155c43f953bc63160",
+            "cfc5569d35191dfeb9e12e7c539b61d6bd8d0a940c4a3a51466a94440301c916",
+            "72a47011e910c09777178428c847f9d60838114b1e2a5d818749a9f08eab9c44",
+            "ebb285e4b65e955ce1d64a9d2bd396917c9f91872fbca9967e51c95a296d3181",
+            "f415c54f72d700c8676b35ebe059778c531195648b4ad02cc8a76823a6d89c55",
+            "1a46cc4d0ab6e789e8a5e57ba03c6f8733889b74cb02603cb4750d6c6ae2568a",
+            "bfc935353a0432f30a55c52932d50dcd15cd338c0b337899621227a9e7d8268e",
+            "cb2832972603f47f58cbfe44fd3d4b9177cc5659dae664a2c6bfc3039c5e745f",
+            "9562469c94dbd2dd8e504f0f9570532ba690c71882ab82efcba4db7d2e28c6b8",
+            "ba7084a17d0bd1c7e75dd4bb2d140f71cadcabbd419531d8428b6c8296821383",
+            "e5c877a67decf32c8b8a30ec27219608ca586dfe0a7770565578d7470aa49f42",
+            "49f0aa12e3c933f434a16d47e09afb49c910c9040cb840979f2e9e5ac1075ce4",
+            "afaf77c84b89095c267e6db51aeecea0c54ab469c07d0daf58c85070c80dec59",
+            "f6fcea57c736734ff27116570a7bb56573f32d38418baab973f822cacd7841b8",
+            "5bf9b783f5818f5223a96e066a0e54f1fabd58dad43eaa14644204ee0fbb2b50",
+            "f3daf0e67adaa1bdb1daae6222baa314958850142885c2a97909d102e375fb7d",
+            "f480c58402230e68a103e25628ae1bbc54b4ecdd82c0d52499a17ebb1cf0bdec",
+            "7c4e05d5ab4a4d8f75c23170719bb5195959ea662e61ddb584ee9eb3e467aa79",
+            "916eb1751824ab110fdaad2a3711b2d1f57e8607fa32935fe99093c103229e1b",
+            "2b64f62e956daa339b0727faf8d1680dbbabc57984cf4aed4c01743e0440a677",
+            "7dceaf8b5007d73c164ca539e882b939eb43c5e3b42cdd8e2662906f6829bb32",
+            "9ae50c4fc1ddee045e1778fb02e8e04d7d1e46023a3a73506e02a54c38e55d8f",
+            "1abfb41322a2a004ac73c3aa217575c962c46cd9c78ee7ac52cefd39e835b81e",
+            "a71a41a02242e3f38f2e2c7d0c173d3f73058a53b2066956ea536b0b6671d691",
+            "b0a330daf8e4bac3c981eb454dc0d108aef4690aaca9836db9bcc9842a6cd489",
+            "533a6e676a2a976eaa266616e71ef7de6e6f123fc0c6f83b663efed282efc0dd",
+            "923a61e55efa34cd928af92116210693b07188c4a7fa1c8c8e302c88bc2bd905",
+            "af7554132b4cbbc6fdcadca8fee8cabbaa58665cb1b740f7991b9c48ee296edb",
+            "ddf7a54ca46a0f13886badeb5d3690fc89e9dc194aa75141d5a1bfbf557c5b02",
+            "81fcd0f3b2aa5f66831a74e540e921d814fe16913fbacfd188daeb37d61ded75",
+            "44302a2043108d705ddf53fbb5e0d95cc4f21061eec58bcfe883fd1161c50270",
+            "f51b3212c369abe6fb13d990cf4a277f1838ea423607559e7bc083831a2ec427",
+            "d4ab2a919010fbbc230ee224e5a47b8b71eb1b63202bc81e0a3ca6486860bde4",
+            "052bbabdb7aa78bcb0eef0d297af3b8bab7cbd656179bf7dcf375567b19c70a9",
+            "d757eec708dbfd9ece93603d13c13b65579934ab0eed79c5a4fbde5a8725b5ca",
+            "f7cfb3fe6a74311f3f0314f00c1a9d8ede33b64d9c35db5f5a55ce20d82d7305",
+            "5c6d3be8f8edec8e9a5414d826b424d08f510d330f06c130ac270b1df55a2555",
+            "c89340263b839c7b5567431c57284659d48199b431efcdc04ad410b8cd29421e",
+            "fbe525ddfd36cd70bb06da4a148e1673f4b862e1c00bdaf5f439a1d4b9a33238",
+            "74601eed8875de8e6bb8b4fa1485192125e9e61f32eea0e096cd53faa05ea73a",
+            "f618b0592229c1bf08f4b88444dbf1b32d49e74fc9f3ccbabd6a1e5af75173e7",
+            "fb7c4808982f8f1f2c53276346641506c362b6f13b5441517dde320eb4c551f5",
+            "1f053f1bcdb6775de4d931c726f63574283ad60a283b179fbf18a76c4c153396",
+            "9f30b3dac0d01c13ac8288f3ccf79226c6c1867ec9ca0e0682ada342e0130e89",
+            "fb40c88a49efc13238308baf3c98c5b36849eafd9566a9eb61a6f2e616213546",
+            "d01c2c0fa7650f1842fa2d7b103924afc741d303a3562baa9c3f65bbbf310164",
+            "fec1ee8d3139f6501dbcd1e8b9b8f4e0e2f885cbd337955ca58d34bfbf8b3247",
+            "95cfaf3384c049c241d070c47b57a3087acccc8c6361fbb3082ac6775cec7e32",
+            "2231c0d8eb74cfe6d5c150c05b7a16621a9f05541f22729c44e78985fef9f039",
+            "9725d4e6c0218b1fbf9705d6a2d2b2cfbda3e43ed0733f79f1fdc8a5a56e55c0",
+            "5b512ea5c4a0bc67f222130a7fc4d7807922618b223ef0f4ea9ffe2493899e53",
+            "1f912cc1911b3acedf83bb0a093173965d927f0ba23cb0a7ff745fe37db4be59",
+            "8eac0cbdc665d471e26ee05ffb5120b727d751e3b9e510c53b05b4f88c644863",
+            "3a35e1b30bdc3223bad669fafab56eea20dc4cafa679557e1e3d5e55acbe4fd3",
+            "c2709f3382b43d393d70b0ef49fbf6ec0f40f7f5191a939af871466065f8b963",
+            "be80cea56ff6fffcb7bb3bf2fc307698c035c84997bdc8092719e7a320a7da84",
+            "e1f0b3255721740f1418b3c6ca7696f4bb89084026a858cfdd12153fadd336ad",
+            "abc334c88c64050183339679152a40f00b40432e76a310ba984d2ec32152f8ea",
+            "bc6fb55479f7da57e1631d6b6a8b4b98275530a31d0a43666ecebd838ffe9387",
+            "fe7807af99b9755f2f3be717352bfa7cfe32f4814c13ad80757c313269474198",
+            "ab63b3ffeff9392b8fa453f06b29601428728aa88ee74328b5340b55fa80cf37",
+            "07b6dd6b4ec2c8027599250efc980792c32c1580c81de80ce0be11ba77de401f",
+            "a616bd14a657e3155a4bf9653e581e59a7f8b8f825b5653503072eefc41328f9",
+            "16df657913b439e6387d26438f6531779892092e10d75bdf3d599d3ff9129b50",
+            "3c4539837696542e50939b4c3283f1f3692d3be172fa25161a788e038490820a",
+            "8c360077f33932806f0280e434d8ed01cb032edf83b84f200ffa46d49509a98b",
+            "3b96e651ece7ce82fb6565d23b63165c5c41135805415148b30837a367d769af",
+            "e228678ad33f666f68a1e9695792406d62f470825be3040ad55264c4fba8817e",
+            "36ccb6e614fb3edcdfb791b8bc781cc3bb0ec23c48d9222b93ead147636cb34e"
+          ]
+        },
+        "scope": "common",
+        "sha256": "a8772e088847032510d97ba2312406a6998f21cbab44d4ff10696faa9c0ecd4b",
+        "strategy": "REMOTE_READ"
+      }
+    ],
+    "launcher": {
+      "bytes": 1455,
+      "path": "ports_scripts/chocolate-doom/3.1.1/chocolate-doom.sh",
+      "scope": "common",
+      "sha256": "e2f30b58a6ddfbf0642fc6b870aa432d78cb83aacf8c59f85352a46f9f6d1c8b",
+      "strategy": "LOCAL_TECHNICAL"
+    },
+    "notices": [
+      {
+        "bytes": 17895,
+        "path": "ports/chocolate-doom/3.1.1/common/licenses/Chocolate-Doom-GPL-2.txt",
+        "sha256": "aef8b4222b79d0dbf6bf17cfff71c90a6a6bb8917a4162abe417b469ed22da2e"
+      },
+      {
+        "bytes": 6106,
+        "path": "ports/chocolate-doom/3.1.1/common/licenses/SDL2_mixer-TiMidity-Artistic.txt",
+        "sha256": "188de23cc548f2afd04bfb85217220f6864ca2412dc3af003f0d89a9641f42c3"
+      },
+      {
+        "bytes": 878,
+        "path": "ports/chocolate-doom/3.1.1/common/licenses/SDL2_mixer-Zlib.txt",
+        "sha256": "1852c8549e3d154687197d46abababd3e8faae035f19991b2ca850fa3a43ad57"
+      },
+      {
+        "bytes": 2598,
+        "path": "ports/chocolate-doom/3.1.1/common/licenses/SDL2_mixer-dr_libs.txt",
+        "sha256": "dd1c647e6f767f8ff4b2dfae0fed314726600a01e0cf1ef556afddd5fa96ff15"
+      },
+      {
+        "bytes": 1160,
+        "path": "ports/chocolate-doom/3.1.1/common/licenses/SDL2_mixer-stb-vorbis.txt",
+        "sha256": "f7e9ed73812898371959e214ac4d82df98152c658f2270f7e9766d833d155e71"
+      },
+      {
+        "bytes": 1644,
+        "path": "ports/chocolate-doom/3.1.1/common/licenses/freedoom-COPYING.txt",
+        "sha256": "7c62f2c520769c798774f416637eec4921e5f0aafdac1245ae7c8a8cf65fe102"
+      },
+      {
+        "bytes": 9388,
+        "path": "ports/chocolate-doom/3.1.1/common/licenses/freedoom-CREDITS-MUSIC.txt",
+        "sha256": "2bb77677bbc4e587bba44ccb6514ee0f5397c7bb8ae9580b9188d3d6a57c0a31"
+      },
+      {
+        "bytes": 15872,
+        "path": "ports/chocolate-doom/3.1.1/common/licenses/freedoom-CREDITS.txt",
+        "sha256": "72364333d295c598d75ef9553d3b3661ad0b60e27271c87b7637c74b2f46918a"
+      }
+    ],
+    "original_assets_required": false,
+    "persistent": {
+      "location": "local",
+      "paths": [
+        "saves",
+        "config",
+        "logs",
+        "tmp",
+        "data"
+      ]
+    },
+    "preparation_bytes": 0,
+    "production_archive_sha256": "e6dce63e6540305cdd2dae2b9fa2a8d70fbd2c8688ff239b5dd680b325f283eb",
+    "production_manifest_sha256": "434904be107c1baba76962ef8cc709c104022e1489fa27c4f5d032faa56f2387",
+    "runtimes": [
+      {
+        "architecture": "ng",
+        "id": "masqelec-sdl2",
+        "sha256": "ba45d8b38dab6095228b5823ca2cc607c35b0ef5ec755be1c138c752cb133efe",
+        "version": "2.32.10-r09a5.1"
+      }
+    ],
+    "technical_cache_bytes": 1184415,
+    "user_supplied_resources": []
+  },
+  "id": "chocolate-doom",
+  "interpreter": "/lib/ld-linux-armhf.so.3",
+  "license": {
+    "file": "COPYING.md",
+    "reviewed": false,
+    "sha256": "aef8b4222b79d0dbf6bf17cfff71c90a6a6bb8917a4162abe417b469ed22da2e",
+    "spdx": "GPL-2.0-or-later"
+  },
+  "payload_bytes": 1211597,
+  "payload_files": {
+    "bin/chocolate-doom": {
+      "bytes": 770688,
+      "sha256": "1d3e36aa60f482ecf7ab2d0b50ceb8228395f1c1224a0f63540f53677eeda428"
+    },
+    "lib/libSDL2_mixer-2.0.so.0": {
+      "bytes": 412272,
+      "sha256": "96289aefa932e9883c036a7422485a80e97bcf030cc9ca0f7c74091192867dea"
+    },
+    "licenses/Chocolate-Doom-GPL-2.txt": {
+      "bytes": 17895,
+      "sha256": "aef8b4222b79d0dbf6bf17cfff71c90a6a6bb8917a4162abe417b469ed22da2e"
+    },
+    "licenses/SDL2_mixer-TiMidity-Artistic.txt": {
+      "bytes": 6106,
+      "sha256": "188de23cc548f2afd04bfb85217220f6864ca2412dc3af003f0d89a9641f42c3"
+    },
+    "licenses/SDL2_mixer-Zlib.txt": {
+      "bytes": 878,
+      "sha256": "1852c8549e3d154687197d46abababd3e8faae035f19991b2ca850fa3a43ad57"
+    },
+    "licenses/SDL2_mixer-dr_libs.txt": {
+      "bytes": 2598,
+      "sha256": "dd1c647e6f767f8ff4b2dfae0fed314726600a01e0cf1ef556afddd5fa96ff15"
+    },
+    "licenses/SDL2_mixer-stb-vorbis.txt": {
+      "bytes": 1160,
+      "sha256": "f7e9ed73812898371959e214ac4d82df98152c658f2270f7e9766d833d155e71"
+    }
+  },
+  "portmaster": {
+    "commit": "97e15aeef5da60ee1c450d3a3d2aed92fb5602b2",
+    "files": {
+      "ports/doomengines/README.md": "e826061756b1264e1c0e8b51a0e239af884b7a4723bdf65aebfe427fe3c9717e",
+      "ports/doomengines/port.json": "a9ffa5d9a7172063ed475d11502cf69aabe5ad0b829ad06d2dd57da54448d063"
+    },
+    "repository": "PortsMaster/PortMaster-New",
+    "role": "Doom Engines is a launcher and IWAD reference; Chocolate Doom source independently pinned"
+  },
+  "profile_sha256": "32d3bf7c8bd2770972cc8f495bbd5aad64eda7cee3d05ffce74bb2c50fba87c6",
+  "publication": "blocked",
+  "runtime_sources": {
+    "SDL2_mixer": {
+      "commit": "d79638a1b6ff6563a82b57732ce05ca27cc54338",
+      "r04_provenance": {
+        "build_ninja": "b7ff4c8261c5b992cb8225497ee08e44d4fbbc7c59aa5801a692327f85355cdc",
+        "cmake_cache": "85a203ebb05a03d83060499d7c43005c5efcda2d4518efe70a10087ffb31f8d2",
+        "recipe": "7b8c74f4fbc1387a7af57e5ccd64c505c4f34259a01bf04596b916caa94c8b2e",
+        "stb_source": "63887435697a997ad5f067152c93c1f02ced20f93a18c8a2cf3afc0644bac201"
+      },
+      "sha256": "96289aefa932e9883c036a7422485a80e97bcf030cc9ca0f7c74091192867dea",
+      "source_sha256": "98c50a33294799ff2e0e8a900de8df1be40882f75c2b9eb897d364721d98c36b",
+      "version": "2.7.0"
+    },
+    "masqelec-sdl2": {
+      "sha256": "ba45d8b38dab6095228b5823ca2cc607c35b0ef5ec755be1c138c752cb133efe",
+      "version": "2.32.10-r09a5.1"
+    }
+  },
+  "schema_version": 1,
+  "source": {
+    "archive": {
+      "path": "chocolate-doom-source.tar.gz",
+      "sha256": "a25c51c8ad67d43652a051a7cb615a5781f806c1d4d6aca4f87e082c9a656b95",
+      "url": "https://codeload.github.com/chocolate-doom/chocolate-doom/tar.gz/410d96855b5df5410ff591a90efeafa889119224"
+    },
+    "archive_root": "chocolate-doom-410d96855b5df5410ff591a90efeafa889119224",
+    "commit": "410d96855b5df5410ff591a90efeafa889119224",
+    "license_file": "COPYING.md",
+    "spdx": "GPL-2.0-or-later",
+    "url": "https://github.com/chocolate-doom/chocolate-doom"
+  },
+  "storage": {
+    "install_bytes": null,
+    "persistent_paths": [
+      "saves",
+      "config",
+      "logs",
+      "tmp",
+      "data"
+    ],
+    "temporary_bytes": null
+  },
+  "validation": {
+    "abi": "pass",
+    "dependencies": "pass-build-reference",
+    "lab": "not_run",
+    "physical": "not_run"
+  },
+  "version": "3.1.1"
+}
