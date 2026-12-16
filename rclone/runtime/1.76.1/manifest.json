@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "rclone_version": "1.76.1",
+  "fusermount_version": "3.16.2",
+  "activation": "disabled",
+  "platforms": {
+    "NG": {
+      "qualification": "physical_lab_pass",
+      "files": {
+        "rclone": {
+          "path": "NG/rclone",
+          "size": 78708896,
+          "sha256": "ce92da50bbcce8272afcc2d83f23b7d1c26fc7c50953c203613f676ccada1df2"
+        },
+        "fusermount3": {
+          "path": "NG/fusermount3",
+          "size": 36184,
+          "sha256": "675f319c8c03530f773dea8a4a45a50853b0b5f10e9da862272c62d6a021acc8"
+        }
+      }
+    },
+    "NE": {
+      "qualification": "physical_validation_pending",
+      "files": {
+        "rclone": {
+          "path": "NE/rclone",
+          "size": 77332640,
+          "sha256": "80f1eda994a7488173c699743d6cfdb03b163ebd7ca39bb782cf0bd2bec889c0"
+        },
+        "fusermount3": {
+          "path": "NE/fusermount3",
+          "size": 81824,
+          "sha256": "0dcea653440b32ba242fe3c86889da1e6fab30641f76a4eab4899c006a1e1c27"
+        }
+      }
+    }
+  }
+}
